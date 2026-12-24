@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Stein Christmas Bingo 2026</title>
+  <style>
+    :root {
+      --bg: #162a21;
+      --bg-card: #fdfaf2;
+      --header-green: #1d3f30;
+      --crimson: #9e2a2b;
+      --gold: #c9a227;
+      --gold-soft: #f5ecd2;
+      --text: #222222;
+      --muted: #666666;
+      --marked-bg: #9e2a2b;
+      --marked-text: #ffffff;
+      --free-bg: #1d3f30;
+      --free-text: #fdfaf2;
+      --border: #d7cfb9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 10px 40px;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #1f3c2f 0%, var(--bg) 70%);
+      color: #fdfaf2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      touch-action: manipulation;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: clamp(1.45rem, 4.5vw, 2.2rem);
+      letter-spacing: 0.03em;
+      color: var(--gold-soft);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.88rem;
+      color: #d6e2dc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(201, 162, 39, 0.2);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.03em;
+    }
+
+    .bingo-banner {
+      display: none;
+      margin: 0 auto 12px;
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #c9a227, #e5c65c);
+      color: #162a21;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      animation: pop 0.28s ease-out;
+    }
+
+    .bingo-banner.show {
+      display: block;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.92);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .board-frame {
+      background: var(--bg-card);
+      border: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .grid-header {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .grid-header div {
+      background: var(--header-green);
+      color: var(--gold-soft);
+      text-align: center;
+      font-weight: bold;
+      font-size: clamp(1rem, 3.8vw, 1.4rem);
+      padding: 6px 0;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .cell {
+      aspect-ratio: 1 / 1.05;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: clamp(0.56rem, 1.85vw, 0.78rem);
+      line-height: 1.2;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      position: relative;
+    }
+
+    .cell:active {
+      transform: scale(0.96);
+    }
+
+    .cell.marked {
+      background: var(--marked-bg);
+      border-color: #7d1e1f;
+      color: var(--marked-text);
+      font-weight: 600;
+    }
+
+    .cell.free {
+      background: var(--free-bg);
+      border-color: var(--gold);
+      color: var(--free-text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: clamp(0.6rem, 2vw, 0.85rem);
+      cursor: default;
+    }
+
+    .cell.winning {
+      box-shadow: inset 0 0 0 2.5px var(--gold);
+    }
+
+    .controls {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    button,
+    select,
+    a.btn-link {
+      background: rgba(253, 250, 242, 0.12);
+      color: #fdfaf2;
+      border: 1px solid rgba(253, 250, 242, 0.35);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    button:hover,
+    a.btn-link:hover {
+      background: rgba(253, 250, 242, 0.22);
+    }
+
+    select option {
+      color: #111;
+    }
+
+    /* Host view */
+    .host-panel {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .host-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .host-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .host-item {
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .host-item.called {
+      background: #ece7d8;
+      color: #666;
+      text-decoration: line-through;
+    }
+
+    .host-btn {
+      background: var(--header-green);
+      color: #fdfaf2;
+      border: none;
+    }
+
+    .host-btn:hover {
+      background: #27533f;
+    }
+
+    .footer-note {
+      margin-top: 12px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      color: #b7c8bf;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px 6px 32px;
+      }
+
+      .board-frame {
+        padding: 5px;
+      }
+
+      .grid,
+      .grid-header {
+        gap: 3px;
+      }
+
+      .cell {
+        padding: 3px;
+        aspect-ratio: 1 / 1.18;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <h1>Stein Christmas Bingo 2026</h1>
+      <div class="subtitle" id="subtitle">Presented by Ben, Jessie, and Lin</div>
+    </header>
+
+    <div class="bingo-banner" id="bingoBanner">BINGO! It's a lovely Christmas!</div>
+
+    <main id="main"></main>
+
+    <div class="controls" id="controls"></div>
+    <div class="footer-note">Progress saves automatically on this device.</div>
+  </div>
+
+  <script>
+    const GAME_KEY = "stein-xmas-bingo-2026";
+    const FREE_TEXT = "It's a lovely Christmas";
+
+    const ENTRIES = [
+      "Emma makes a face that looks like an emoji (name the emoji to score)",
+      "Luke mentions St. Louis or the arch",
+      "Ben agonizes unproductively about eating",
+      "Jessie forgets something",
+      "Mom voluntarily takes over childcare to give Mama and Dada some rest",
+      "Kate preempts classic Stein planning paralysis with simple logic",
+      'Mom says "It\'s too much!" (or similar)',
+      "A board game causes Ben to make sweeping judgments about his own intelligence",
+      "The Titans disappoint Kate & Dad",
+      "The Steelers disappoint Ben",
+      "Ben speaks Chinese for no discernible reason",
+      "There's fudge",
+      "Pike stabs someone for attention",
+      "Pascal finds a Soft Spot",
+      "Zoe avoids common areas for an entire day",
+      "Lin goes to a country bar on Broadway",
+      'Luke refers to himself as "you"',
+      "Luke clearly favors Grandma over other non-Mama-and-Dada people",
+      "Lin is visibly stir-crazy while Ben visibly doesn't want to go anywhere ever again",
+      "Josh wins the board game",
+      "Jessie and Lin escape",
+      'Dad uses the phrase "way above my pay grade"',
+      'Lin asks Ben "did you wash your hands?" in front of EVERYONE',
+      "Someone cries during gift-opening",
+      "Josh makes a latte",
+      "There's a Momento trip",
+      'Dad sings "Please Come Home For Christmas"',
+      'Dad drinks "Grandpa Juice"',
+      'Mom self-reports thinking about the phrase "I like it when they’re all having a good time”',
+      "Mom accepts a gift extraordinarily graciously",
+      "The big kids play a board game",
+      "Emma laughs at Luke",
+      "Emma is held by a non-parent and doesn't fuss",
+      "You fear you may have misplaced a gift",
+      "The “acceptable xmas music” playlist expands",
+      "Luke and Jessie read a book",
+      "Jessie mentions or quotes Lord of the Rings",
+      "Kate gets a well-deserved moment of respite (we’re going aspirational here)",
+      "Josh gets a well-deserved moment of respite (we’re going aspirational here)",
+      "Luke decorates a Christmas cookie",
+      "Mom isn’t ready to leave Lopez Lane",
+      "An emergency grocery run happens"
+    ];
+
+    // Pre-balanced 7 cards of 24 entries each: every entry appears exactly 4 times across all cards.
+    const CARDS = [
+      [8, 34, 1, 3, 37, 23, 35, 32, 11, 31, 6, 17, 29, 9, 21, 36, 30, 4, 33, 12, 27, 15, 28, 20],
+      [29, 39, 5, 41, 26, 7, 27, 10, 0, 21, 18, 38, 11, 14, 24, 13, 1, 22, 19, 15, 40, 16, 25, 2],
+      [10, 7, 9, 39, 8, 19, 25, 35, 34, 30, 20, 3, 38, 18, 32, 0, 17, 5, 23, 16, 2, 40, 28, 37],
+      [33, 14, 30, 10, 16, 36, 38, 6, 35, 11, 9, 17, 24, 4, 31, 28, 15, 12, 13, 22, 26, 0, 29, 41],
+      [8, 19, 23, 27, 14, 20, 24, 18, 2, 39, 37, 13, 3, 31, 33, 41, 36, 34, 5, 21, 12, 7, 22, 4],
+      [13, 1, 35, 18, 5, 25, 11, 34, 40, 12, 23, 6, 10, 37, 24, 2, 14, 3, 26, 32, 0, 38, 28, 22],
+      [36, 33, 4, 26, 8, 40, 6, 15, 7, 16, 9, 27, 32, 21, 30, 17, 20, 25, 41, 39, 19, 1, 29, 31]
+    ];
+
+    const WIN_LINES = [
+      // Rows
+      [0, 1, 2, 3, 4], [5, 6, 7, 8, 9], [10, 11, 12, 13, 14], [15, 16, 17, 18, 19], [20, 21, 22, 23, 24],
+      // Cols
+      [0, 5, 10, 15, 20], [1, 6, 11, 16, 21], [2, 7, 12, 17, 22], [3, 8, 13, 18, 23], [4, 9, 14, 19, 24],
+      // Diags
+      [0, 6, 12, 18, 24], [4, 8, 12, 16, 20]
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const isHost = params.get("host") === "1";
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch { }
+    }
+
+    function getAssignedCardIndex() {
+      const fromUrl = parseInt(params.get("card"), 10);
+      if (fromUrl >= 1 && fromUrl <= CARDS.length) {
+        saveJSON(`${GAME_KEY}-assigned-card`, fromUrl - 1);
+        return fromUrl - 1;
+      }
+      const saved = loadJSON(`${GAME_KEY}-assigned-card`, null);
+      if (typeof saved === "number" && saved >= 0 && saved < CARDS.length) {
+        return saved;
+      }
+      const randomIdx = Math.floor(Math.random() * CARDS.length);
+      saveJSON(`${GAME_KEY}-assigned-card`, randomIdx);
+      return randomIdx;
+    }
+
+    function renderPlayerView() {
+      let cardIdx = getAssignedCardIndex();
+      const marksKey = (idx) => `${GAME_KEY}-marks-${idx}`;
+      let marked = new Set(loadJSON(marksKey(cardIdx), [12]));
+      marked.add(12); // free space always marked
+
+      const subtitle = document.getElementById("subtitle");
+      const main = document.getElementById("main");
+      const controls = document.getElementById("controls");
+      const banner = document.getElementById("bingoBanner");
+
+      function updateSubtitle() {
+        const count = marked.size - 1;
+        subtitle.innerHTML = `<span class="badge">Card #${cardIdx + 1} of ${CARDS.length}</span><span>${count}/24 marked</span>`;
+      }
+
+      function getWinningCells() {
+        const winners = new Set();
+        for (const line of WIN_LINES) {
+          if (line.every((pos) => marked.has(pos))) {
+            line.forEach((pos) => winners.add(pos));
+          }
+        }
+        return winners;
+      }
+
+      function drawBoard() {
+        updateSubtitle();
+        const winners = getWinningCells();
+        banner.classList.toggle("show", winners.size > 0);
+
+        const cardEntries = CARDS[cardIdx];
+        const frame = document.createElement("div");
+        frame.className = "board-frame";
+
+        const header = document.createElement("div");
+        header.className = "grid-header";
+        "BINGO".split("").forEach((ch) => {
+          const d = document.createElement("div");
+          d.textContent = ch;
+          header.appendChild(d);
+        });
+        frame.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        for (let pos = 0; pos < 25; pos++) {
+          const cell = document.createElement("button");
+          cell.type = "button";
+          cell.className = "cell";
+
+          if (pos === 12) {
+            cell.classList.add("free", "marked");
+            cell.textContent = FREE_TEXT;
+          } else {
+            const entryIdx = pos < 12 ? cardEntries[pos] : cardEntries[pos - 1];
+            cell.textContent = ENTRIES[entryIdx];
+            if (marked.has(pos)) cell.classList.add("marked");
+            cell.addEventListener("click", () => {
+              if (marked.has(pos)) {
+                marked.delete(pos);
+              } else {
+                marked.add(pos);
+              }
+              saveJSON(marksKey(cardIdx), Array.from(marked));
+              drawBoard();
+            });
+          }
+
+          if (winners.has(pos)) cell.classList.add("winning");
+          grid.appendChild(cell);
+        }
+
+        frame.appendChild(grid);
+        main.innerHTML = "";
+        main.appendChild(frame);
+      }
+
+      function buildControls() {
+        controls.innerHTML = "";
+
+        const select = document.createElement("select");
+        select.setAttribute("aria-label", "Switch card");
+        for (let i = 0; i < CARDS.length; i++) {
+          const opt = document.createElement("option");
+          opt.value = i;
+          opt.textContent = `Card #${i + 1}`;
+          if (i === cardIdx) opt.selected = true;
+          select.appendChild(opt);
+        }
+        select.addEventListener("change", () => {
+          cardIdx = parseInt(select.value, 10);
+          saveJSON(`${GAME_KEY}-assigned-card`, cardIdx);
+          marked = new Set(loadJSON(marksKey(cardIdx), [12]));
+          marked.add(12);
+          const url = new URL(window.location.href);
+          url.searchParams.set("card", String(cardIdx + 1));
+          window.history.replaceState({}, "", url);
+          drawBoard();
+        });
+
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.textContent = "Reset Board";
+        resetBtn.addEventListener("click", () => {
+          if (confirm("Clear all marked squares on this card?")) {
+            marked = new Set([12]);
+            saveJSON(marksKey(cardIdx), [12]);
+            drawBoard();
+          }
+        });
+
+        const hostLink = document.createElement("a");
+        hostLink.className = "btn-link";
+        hostLink.href = "?host=1";
+        hostLink.textContent = "Caller List";
+
+        controls.appendChild(select);
+        controls.appendChild(resetBtn);
+        controls.appendChild(hostLink);
+      }
+
+      buildControls();
+      drawBoard();
+    }
+
+    function renderHostView() {
+      const calledKey = `${GAME_KEY}-host-called`;
+      const orderKey = `${GAME_KEY}-host-order`;
+      let called = new Set(loadJSON(calledKey, []));
+      let order = loadJSON(orderKey, ENTRIES.map((_, i) => i));
+
+      const subtitle = document.getElementById("subtitle");
+      const main = document.getElementById("main");
+      const controls = document.getElementById("controls");
+
+      function draw() {
+        subtitle.innerHTML = `<span class="badge">Caller Checklist</span><span>${called.size}/${ENTRIES.length} called</span>`;
+
+        const panel = document.createElement("div");
+        panel.className = "host-panel";
+
+        const top = document.createElement("div");
+        top.className = "host-top";
+
+        const shuffleBtn = document.createElement("button");
+        shuffleBtn.type = "button";
+        shuffleBtn.className = "host-btn";
+        shuffleBtn.textContent = "Shuffle Order";
+        shuffleBtn.addEventListener("click", () => {
+          for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [order[i], order[j]] = [order[j], order[i]];
+          }
+          saveJSON(orderKey, order);
+          draw();
+        });
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "host-btn";
+        clearBtn.textContent = "Clear Called";
+        clearBtn.addEventListener("click", () => {
+          if (confirm("Unmark all called entries?")) {
+            called = new Set();
+            saveJSON(calledKey, []);
+            draw();
+          }
+        });
+
+        top.appendChild(shuffleBtn);
+        top.appendChild(clearBtn);
+        panel.appendChild(top);
+
+        const list = document.createElement("ul");
+        list.className = "host-list";
+
+        order.forEach((entryIdx) => {
+          const li = document.createElement("li");
+          li.className = "host-item" + (called.has(entryIdx) ? " called" : "");
+          li.innerHTML = `<strong>#${entryIdx + 1}</strong><span>${ENTRIES[entryIdx]}</span>`;
+          li.addEventListener("click", () => {
+            if (called.has(entryIdx)) called.delete(entryIdx);
+            else called.add(entryIdx);
+            saveJSON(calledKey, Array.from(called));
+            draw();
+          });
+          list.appendChild(li);
+        });
+
+        panel.appendChild(list);
+        main.innerHTML = "";
+        main.appendChild(panel);
+      }
+
+      const backLink = document.createElement("a");
+      backLink.className = "btn-link";
+      backLink.href = "./";
+      backLink.textContent = "Back to My Card";
+      controls.innerHTML = "";
+      controls.appendChild(backLink);
+
+      draw();
+    }
+
+    if (isHost) {
+      renderHostView();
+    } else {
+      renderPlayerView();
+    }
+  </script>
+</body>
+
+</html>
